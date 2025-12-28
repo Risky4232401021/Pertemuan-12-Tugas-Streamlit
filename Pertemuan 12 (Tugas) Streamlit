@@ -1,0 +1,46 @@
+import streamlit as st 
+import pandas as pd
+
+st.write(
+    """
+    # My first app
+    Hello World, Ini Project Streamlit Saya [Muhammad Risky]!
+    """
+)
+
+st.title("Tugas Pertemuan 12")
+
+st.header("Pengenalan Streamlit")
+
+st.subheader("Apa itu Streamlit?")
+
+st.text(
+    "Streamlit adalah framework Python yang digunakan untuk "
+    "membuat web aplikasi interaktif dengan cepat dan mudah. "
+)
+
+st.subheader("Inilah Code Streamlit yang saya buat")
+
+st.code("""
+st.title("Hello Risky")
+st.write("Ini adalah contoh kodenya yang saya buat")
+""", language="python")
+
+st.header("Data Display")
+
+data = {
+    "Nama": ["Risky", "Upin", "Ipin", "Ehsan"],
+    "Nilai": [85, 90, 78, 88]
+}
+
+df = pd.DataFrame(data)
+
+st.subheader("Tabel Data Nilai Mahasiswa")
+
+st.dataframe(df)
+
+st.caption("Tabel di atas menampilkan data nilai mahasiswa RPE Pagi A")
+
+st.subheader("Visualisasi Data (Chart)")
+
+st.bar_chart(df.set_index("Nama"))
